@@ -5,6 +5,15 @@ app_description = "all custom needs"
 app_email = "lsi.louati@gmail.com"
 app_license = "mit"
 
+# include js to override/extend Cost Center TreeView
+app_include_js = "/assets/custom_all/js/cost_center_tree_override.js"
+
+# Override core whitelisted methods for TreeView to use our implementations
+override_whitelisted_methods = {
+	"frappe.desk.treeview.get_all_nodes": "custom_all.api.get_all_nodes",
+	"frappe.desk.treeview.get_children": "custom_all.api.get_children",
+}
+
 # Apps
 # ------------------
 
