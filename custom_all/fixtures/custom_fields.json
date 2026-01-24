@@ -1,0 +1,56 @@
+[
+  {
+    "doctype": "Custom Field",
+    "name": "Delivery Note-item_enable_deferred_expense",
+    "dt": "Delivery Note Item",
+    "fieldname": "enable_deferred_expense",
+    "label": "Enable Deferred Expense",
+    "fieldtype": "Check",
+    "insert_after": "item_name",
+    "default": "0",
+    "reqd": 0,
+    "read_only": 0,
+    "hidden": 0,
+    "module": "Custom All"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Delivery Note-item_deferred_expense_account1",
+    "dt": "Delivery Note Item",
+    "fieldname": "deferred_expense_account",
+    "label": "Deferred Expense Account",
+    "fieldtype": "Link",
+    "options": "Account",
+    "insert_after": "enable_deferred_expense",
+    "reqd": 0,
+    "read_only": 0,
+    "hidden": 0,
+    "module": "Custom All"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Delivery Note-item_service_start_date",
+    "dt": "Delivery Note Item",
+    "fieldname": "service_start_date",
+    "label": "Service Start Date",
+    "fieldtype": "Date",
+    "insert_after": "deferred_expense_account",
+    "reqd": 0,
+    "read_only": 0,
+    "hidden": 0,
+    "module": "Custom All"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Delivery Note-item_service_end_date",
+    "dt": "Delivery Note Item",
+    "fieldname": "service_end_date",
+    "label": "Service End Date",
+    "fieldtype": "Date",
+    "insert_after": "service_start_date",
+    "reqd": 0,
+    "read_only": 0,
+    "hidden": 0,
+    "module": "Custom All"
+  }
+]

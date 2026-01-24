@@ -5,37 +5,30 @@ app_description = "all custom needs"
 app_email = "lsi.louati@gmail.com"
 app_license = "mit"
 
-# include js to override/extend Cost Center TreeView
-app_include_js = "/assets/custom_all/js/cost_center_tree_override.js"
+# include js to override/extend Cost Center TreeView (disabled - using doctype_tree_js instead)
+# app_include_js = "/assets/custom_all/js/cost_center_tree_override.js"
+
+# Doctype specific tree JS
+doctype_tree_js = {"Cost Center": "public/js/cost_center_tree.js"}
 
 # Override core whitelisted methods for TreeView to use our implementations
 override_whitelisted_methods = {
 	"frappe.desk.treeview.get_all_nodes": "custom_all.api.get_all_nodes",
-	"frappe.desk.treeview.get_children": "custom_all.api.get_children",
+	"frappe.desk.treeview.get_children": "custom_all.overrides.treeview_cost_center.get_children_with_cost_center_fields",
 }
 
-# Apps
-# ------------------
 
-# required_apps = []
-
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "custom_all",
-# 		"logo": "/assets/custom_all/logo.png",
-# 		"title": "all custom",
-# 		"route": "/custom_all",
-# 		"has_permission": "custom_all.api.permission.has_app_permission"
-# 	}
-# ]
+# Fixtures pour l'import automatique des Custom Fields
+fixtures = ["Custom Field"]
 
 # Includes in <head>
 # ------------------
 
-# include js, css files in header of desk.html
-# app_include_css = "/assets/custom_all/css/custom_all.css"
-# app_include_js = "/assets/custom_all/js/custom_all.js"
+
+# JS pour autoremplissage du Deferred Expense Account sur Delivery Note Item
+doctype_js = {
+	"Delivery Note Item": "public/js/delivery_note_deferred_expense.js"
+}
 
 # include js, css files in header of web template
 # web_include_css = "/assets/custom_all/css/custom_all.css"
@@ -138,9 +131,10 @@ override_whitelisted_methods = {
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+
+override_doctype_class = {
+	"Delivery Note": "custom_all.overrides.delivery_note_deferred_expense.CustomDeliveryNote"
+}
 
 # Document Events
 # ---------------
