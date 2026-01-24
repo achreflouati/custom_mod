@@ -9,7 +9,7 @@ app_license = "mit"
 # app_include_js = "/assets/custom_all/js/cost_center_tree_override.js"
 
 # Doctype specific tree JS
-doctype_tree_js = {"Cost Center": "public/js/cost_center_tree.js"}
+# doctype_tree_js = {"Cost Center": "public/js/cost_center_tree.js"}
 
 # Override core whitelisted methods for TreeView to use our implementations
 # override_whitelisted_methods = {
