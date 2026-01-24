@@ -2,7 +2,8 @@
 import frappe
 from erpnext.stock.doctype.delivery_note.delivery_note import DeliveryNote as ERPNextDeliveryNote
 from erpnext.controllers.stock_controller import get_warehouse_account_map
-from frappe.utils import flt, _
+from frappe.utils import flt
+from frappe import _
 
 class CustomDeliveryNote(ERPNextDeliveryNote):
     def get_gl_entries(self, warehouse_account=None):
