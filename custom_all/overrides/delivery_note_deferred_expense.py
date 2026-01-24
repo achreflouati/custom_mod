@@ -69,7 +69,7 @@ class CustomDeliveryNote(ERPNextDeliveryNote):
                             "account": expense_account,
                             "against": warehouse_account[sle.warehouse]["account"],
                             "cost_center": item_row.cost_center,
-                            "remarks": self.remarks or _(u"Accounting Entry for Stock"),
+                            "remarks": getattr(self, "remarks", None) or _("Accounting Entry for Stock"),
                             "debit": abs(stock_value),
                             "project": sle.get("project") or item_row.project or self.project,
                             "is_opening": item_row.get("is_opening") or self.get("is_opening") or "No",
