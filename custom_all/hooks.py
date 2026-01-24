@@ -12,10 +12,10 @@ app_license = "mit"
 doctype_tree_js = {"Cost Center": "public/js/cost_center_tree.js"}
 
 # Override core whitelisted methods for TreeView to use our implementations
-override_whitelisted_methods = {
-	"frappe.desk.treeview.get_all_nodes": "custom_all.api.get_all_nodes",
-	"frappe.desk.treeview.get_children": "custom_all.overrides.treeview_cost_center.get_children_with_cost_center_fields",
-}
+# override_whitelisted_methods = {
+# 	"frappe.desk.treeview.get_all_nodes": "custom_all.api.get_all_nodes",
+# 	"frappe.desk.treeview.get_children": "custom_all.overrides.treeview_cost_center.get_children_with_cost_center_fields",
+# }
 
 
 # Fixtures pour l'import automatique des Custom Fields
